@@ -1,5 +1,5 @@
-const SQUARE_COUNT = 30;
-const SPEED = 2;
+const SQUARE_COUNT = 3;
+const SPEED = 50;
 const TIMER_SPEED = 100;
 const firstSquare = document.querySelector("#square");
 firstSquare.style.left = "225px"; //width/2 - boxwidth/2
@@ -23,10 +23,16 @@ for(let i = 0; i<SQUARE_COUNT; i++){
 Array.from(box.children).forEach(
     (element) =>{
         let dx = SPEED * (Math.random()*2-1);
-        let dy = SPEED * (Math.random()*2-1)
+        let dy = SPEED * (Math.random()*2-1);
         let x = parseInt(element.style.left);
         let y = parseInt(element.style.top);
         setInterval(()=>{
+            if(x<=0 || x >= 450){
+               dx *= -1;
+            }
+            if(y<=0 || y >= 350){
+               dy *= -1;
+            }
             x = x+dx;
             y = y+dy;
             element.style.left = x+"px";

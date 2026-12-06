@@ -1,15 +1,17 @@
 const SQUARE_COUNT = 3;
-const SPEED = 50;
-const TIMER_SPEED = 100;
+const SPEED = 10;
+const TIMER_SPEED = 30;
 const firstSquare = document.querySelector("#square");
 firstSquare.style.left = "225px"; //width/2 - boxwidth/2
 firstSquare.style.top = "175px";
+
 
 firstSquare.addEventListener("click", ()=>{
     alert("Click");
 });
 
 let box = document.querySelector("#box");
+
 for(let i = 0; i<SQUARE_COUNT; i++){
     let square = document.createElement("img");
     square.src="laughing_man.jpg";
@@ -17,9 +19,22 @@ for(let i = 0; i<SQUARE_COUNT; i++){
     square.className = "square";
     square.style.left = "225px";
     square.style.top = "175px";
+
+        square.addEventListener("mouseover", ()=> {
+            square.src="orochimaru.jpg";
+            square.alt="Catch the laughing man";
+        });
+    
+        square.addEventListener("mouseout", ()=> {
+            square.src="laughing_man.jpg";
+            square.alt="Catch the laughing man";
+        });
+        
+    square.style.backgroundColor = getColor();
+    square.style.borderColor = getColor();
+
     box.appendChild(square);
 }
-
 Array.from(box.children).forEach(
     (element) =>{
         let dx = SPEED * (Math.random()*2-1);
@@ -37,6 +52,19 @@ Array.from(box.children).forEach(
             y = y+dy;
             element.style.left = x+"px";
             element.style.top = y+"px";
+            
         }, TIMER_SPEED);
     }
 );
+
+function getColor(){
+    let possibleLetter = "0123456789ABCDEF";
+    let color = "#";
+
+    for(let i = 0; i < 6; i++){
+        let postiton = parseInt(Math.random()*possibleLetter.length)
+
+        color+=possibleLetter.charAt(postiton);
+    }
+    return color;
+}

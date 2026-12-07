@@ -6,8 +6,8 @@ firstSquare.style.left = "225px"; //width/2 - boxwidth/2
 firstSquare.style.top = "175px";
 
 
-firstSquare.addEventListener("click", ()=>{
-    alert("Click");
+firstSquare.addEventListener("mouseover", ()=>{
+    square.style.backgroundColor = getColor();
 });
 
 let box = document.querySelector("#box");
@@ -30,8 +30,7 @@ for(let i = 0; i<SQUARE_COUNT; i++){
             square.alt="Catch the laughing man";
         });
         
-    square.style.backgroundColor = getColor();
-    square.style.borderColor = getColor();
+
 
     box.appendChild(square);
 }
@@ -44,9 +43,13 @@ Array.from(box.children).forEach(
         setInterval(()=>{
             if(x<=0 || x >= 450){
                dx *= -1;
+                firstSquare.style.backgroundColor = getColor();
+                firstSquare.style.borderColor = getColor();
             }
             if(y<=0 || y >= 350){
                dy *= -1;
+                firstSquare.style.backgroundColor = getColor();
+                firstSquare.style.borderColor = getColor();
             }
             x = x+dx;
             y = y+dy;
